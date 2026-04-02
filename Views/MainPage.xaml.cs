@@ -1,4 +1,4 @@
-﻿namespace FinanceApp;
+﻿namespace FinanceApp.Views;
 
 public partial class MainPage : ContentPage
 {
