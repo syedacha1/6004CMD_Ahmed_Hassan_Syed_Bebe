@@ -37,6 +37,7 @@ namespace FinanceApp.ViewModels
                 if (Username == "admin" && Password == "1234")
                 {
                     await Shell.Current.DisplayAlert("Success", "Welcome to FinanceApp!", "OK");
+                    await Shell.Current.GoToAsync("//DashboardPage");
                 }
                 else
                 {

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FinanceApp.ViewModels"
+             x:Class="FinanceApp.Views.DashboardPage"
+             Title="{Binding Title}">
+
+    <ContentPage.BindingContext>
+        <vm:DashboardViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto, Auto, *" Padding="20" RowSpacing="20">
+
+            <Frame Grid.Row="0" BackgroundColor="DarkGreen" CornerRadius="15" Padding="20">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                    <Label Text="Total Balance" HorizontalOptions="Center" TextColor="White" FontSize="14"/>
+                    <Label Text="{Binding TotalBalance, StringFormat='£{0:F2}'}" TextColor="White" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="15">
+
+                <Frame Grid.Column="0" BorderColor="LightGray" Padding="10">
+                    <VerticalStackLayout>
+                        <Label Text="Income" HorizontalOptions="Center" FontSize="12"/>
+                        <Label Text="{Binding TotalIncome, StringFormat='£{0:F2}'}" TextColor="Green" FontAttributes="Bold" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Column="1" BorderColor="LightGray" Padding="10">
+                    <VerticalStackLayout>
+                        <Label Text="Expenses" HorizontalOptions="Center" FontSize="12"/>
+                        <Label Text="{Binding TotalExpense, StringFormat='£{0:F2}'}" TextColor="Red" FontAttributes="Bold" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <VerticalStackLayout Grid.Row="2" Spacing="10">
+                <Label Text="Recent Transactions" FontAttributes="Bold" FontSize="18" />
+                <CollectionView ItemsSource="{Binding RecentTransactions}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,5" Padding="10" BorderColor="#EEEEEE">
+                                <Label Text="{Binding}" FontSize="14"/>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

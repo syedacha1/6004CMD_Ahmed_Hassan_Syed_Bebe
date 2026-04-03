@@ -13,6 +13,25 @@
         <member name="P:FinanceApp.ViewModels.BaseViewModel.IsBusy">
             <inheritdoc cref="F:FinanceApp.ViewModels.BaseViewModel._isBusy"/>
         </member>
+        <member name="T:FinanceApp.ViewModels.DashboardViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:FinanceApp.ViewModels.DashboardViewModel.TotalBalance">
+            <inheritdoc cref="F:FinanceApp.ViewModels.DashboardViewModel._totalBalance"/>
+        </member>
+        <member name="P:FinanceApp.ViewModels.DashboardViewModel.TotalIncome">
+            <inheritdoc cref="F:FinanceApp.ViewModels.DashboardViewModel._totalIncome"/>
+        </member>
+        <member name="P:FinanceApp.ViewModels.DashboardViewModel.TotalExpense">
+            <inheritdoc cref="F:FinanceApp.ViewModels.DashboardViewModel._totalExpense"/>
+        </member>
+        <member name="F:FinanceApp.ViewModels.DashboardViewModel.goToAddTransactionCommand">
+            <summary>The backing field for <see cref="P:FinanceApp.ViewModels.DashboardViewModel.GoToAddTransactionCommand"/>.</summary>
+        </member>
+        <member name="P:FinanceApp.ViewModels.DashboardViewModel.GoToAddTransactionCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FinanceApp.ViewModels.DashboardViewModel.GoToAddTransaction"/>.</summary>
+        </member>
         <member name="T:FinanceApp.ViewModels.LoginViewModel">
             <inheritdoc/>
             <inheritdoc/>
@@ -85,6 +104,15 @@
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsNotBusy">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsNotBusy" generated properties.</summary>
         </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalBalance">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalBalance" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalIncome">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalIncome" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalExpense">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalExpense" generated properties.</summary>
+        </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Username">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Username" generated properties.</summary>
         </member>
@@ -114,6 +142,15 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsNotBusy">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsNotBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalBalance">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalBalance" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalIncome">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalIncome" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalExpense">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalExpense" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Username">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Username" generated properties.</summary>

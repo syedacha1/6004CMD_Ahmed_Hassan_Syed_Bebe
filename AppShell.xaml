@@ -10,5 +10,10 @@
         Title="Home"
         ContentTemplate="{DataTemplate views:LoginPage}"
         Route="LoginPage" />
+    
+    <ShellContent
+        Title="Dashboard"
+        ContentTemplate="{DataTemplate views:DashboardPage}"
+        Route="DashboardPage" />
 
 </Shell>
