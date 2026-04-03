@@ -35,6 +35,12 @@
                     TextColor="White"
                     HeightRequest="50"
                     CornerRadius="10" />
+              
+            <Button Text="Dont have an account? Sign Up"
+                      Command="{Binding GoToRegistrationCommand}"
+                      BackgroundColor="Transparent"
+                      TextColor="DarkGreen"
+                      FontAttributes="Bold" />
 
             <ActivityIndicator IsRunning="{Binding IsBusy}"
                                IsVisible="{Binding IsBusy}"

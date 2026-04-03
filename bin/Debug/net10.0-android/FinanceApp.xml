@@ -16,6 +16,7 @@
         <member name="T:FinanceApp.ViewModels.LoginViewModel">
             <inheritdoc/>
             <inheritdoc/>
+            <inheritdoc/>
         </member>
         <member name="P:FinanceApp.ViewModels.LoginViewModel.Username">
             <inheritdoc cref="F:FinanceApp.ViewModels.LoginViewModel._username"/>
@@ -31,6 +32,37 @@
         </member>
         <member name="P:FinanceApp.ViewModels.LoginViewModel.LoginCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FinanceApp.ViewModels.LoginViewModel.Login"/>.</summary>
+        </member>
+        <member name="F:FinanceApp.ViewModels.LoginViewModel.goToRegistrationCommand">
+            <summary>The backing field for <see cref="P:FinanceApp.ViewModels.LoginViewModel.GoToRegistrationCommand"/>.</summary>
+        </member>
+        <member name="P:FinanceApp.ViewModels.LoginViewModel.GoToRegistrationCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FinanceApp.ViewModels.LoginViewModel.GoToRegistration"/>.</summary>
+        </member>
+        <member name="T:FinanceApp.ViewModels.RegistrationViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:FinanceApp.ViewModels.RegistrationViewModel.Username">
+            <inheritdoc cref="F:FinanceApp.ViewModels.RegistrationViewModel._username"/>
+        </member>
+        <member name="P:FinanceApp.ViewModels.RegistrationViewModel.UserEmail">
+            <inheritdoc cref="F:FinanceApp.ViewModels.RegistrationViewModel._userEmail"/>
+        </member>
+        <member name="P:FinanceApp.ViewModels.RegistrationViewModel.Password">
+            <inheritdoc cref="F:FinanceApp.ViewModels.RegistrationViewModel._password"/>
+        </member>
+        <member name="P:FinanceApp.ViewModels.RegistrationViewModel.ConfirmPassword">
+            <inheritdoc cref="F:FinanceApp.ViewModels.RegistrationViewModel._confirmPassword"/>
+        </member>
+        <member name="P:FinanceApp.ViewModels.RegistrationViewModel.ErrorMessage">
+            <inheritdoc cref="F:FinanceApp.ViewModels.RegistrationViewModel._errorMessage"/>
+        </member>
+        <member name="F:FinanceApp.ViewModels.RegistrationViewModel.registerCommand">
+            <summary>The backing field for <see cref="P:FinanceApp.ViewModels.RegistrationViewModel.RegisterCommand"/>.</summary>
+        </member>
+        <member name="P:FinanceApp.ViewModels.RegistrationViewModel.RegisterCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FinanceApp.ViewModels.RegistrationViewModel.Register"/>.</summary>
         </member>
         <member name="T:FinanceApp.Resource">
             <summary>
@@ -62,6 +94,12 @@
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ErrorMessage">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ErrorMessage" generated properties.</summary>
         </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.UserEmail">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "UserEmail" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConfirmPassword">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConfirmPassword" generated properties.</summary>
+        </member>
         <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
             <summary>
             A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
@@ -85,6 +123,12 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ErrorMessage">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ErrorMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.UserEmail">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "UserEmail" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConfirmPassword">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConfirmPassword" generated properties.</summary>
         </member>
     </members>
 </doc>

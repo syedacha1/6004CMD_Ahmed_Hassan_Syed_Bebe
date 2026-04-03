@@ -1,4 +1,3 @@
-using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -48,6 +47,11 @@ namespace FinanceApp.ViewModels
             {
                 IsBusy = false;
             }
+        }
+        [RelayCommand]
+        private async Task GoToRegistration()
+        {
+            await Shell.Current.GoToAsync("RegistrationPage");
         }
     }
 }
