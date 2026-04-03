@@ -9,6 +9,12 @@
         <vm:DashboardViewModel />
     </ContentPage.BindingContext>
 
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add"
+                     Command="{Binding GoToAddTransactionCommand}"
+                     Priority="0"/>
+    </ContentPage.ToolbarItems>
+
     <ScrollView>
         <Grid RowDefinitions="Auto, Auto, *" Padding="20" RowSpacing="20">
 

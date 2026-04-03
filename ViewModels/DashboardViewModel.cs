@@ -1,6 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using FinanceApp.Views;
+
 
 namespace FinanceApp.ViewModels
 {
@@ -39,7 +41,7 @@ namespace FinanceApp.ViewModels
         [RelayCommand]
         private async Task GoToAddTransaction()
         {
-            await Shell.Current.DisplayAlert("Coming Soon", "The add transaction page will be built next.", "ok");
+            await Shell.Current.GoToAsync(nameof(Views.AddTransactionPage));
     
         }
     }

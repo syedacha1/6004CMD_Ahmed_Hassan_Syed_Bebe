@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FinanceApp.ViewModels"
+             x:Class="FinanceApp.Views.AddTransactionPage"
+             Title="{Binding Title}">
+
+    <ContentPage.BindingContext>
+        <vm:AddTransactionViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="20" Spacing="15" >
+        <Label Text="Title" FontAttributes="Bold" />
+        <Entry Placeholder="e.g Grocery Shopping"
+               Text="{Binding TransactionTitle}" />
+
+        <Label Text="Amount (£)" FontAttributes="Bold" />
+        <Entry Placeholder="£0.00"
+               Keyboard="Numeric"
+               Text="{Binding Amount}" />
+
+        <Label Text="Category" FontAttributes="Bold"/>
+        <Picker ItemsSource="{Binding Categories}"
+                SelectedItem="{Binding SelectedCategory}" />
+
+        <Label Text="Date" FontAttributes="Bold" />
+        <DatePicker Date="{Binding SelectedDate}" />
+
+        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+            <Label Text="Is this an expense?" VerticalOptions="Center" />
+            <Switch IsToggled="{Binding IsExpense}" />
+        </HorizontalStackLayout>
+
+        <Button Text="Save Transaction"
+                Command="{Binding SaveTransactionCommand}"
+                BackgroundColor="DarkGreen"
+                TextColor="White"
+                Margin="0,20,0,0" />
+
+        <Button Text="Cancel"
+                Command="{Binding CancelCommand}"
+                BackgroundColor="Transparent"
+                TextColor="Gray" />
+    </VerticalStackLayout>
+</ContentPage>
