@@ -9,7 +9,7 @@ namespace FinanceApp.ViewModels
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsNotBusy))]
-        private bool _isBUSY;
+        private bool _isBusy;
     
         public bool IsNotBusy => !IsNotBusy;
 
