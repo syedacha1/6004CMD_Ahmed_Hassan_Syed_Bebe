@@ -5,9 +5,6 @@
              x:Class="FinanceApp.Views.AddTransactionPage"
              Title="{Binding Title}">
 
-    <ContentPage.BindingContext>
-        <vm:AddTransactionViewModel />
-    </ContentPage.BindingContext>
 
     <VerticalStackLayout Padding="20" Spacing="15" >
         <Label Text="Title" FontAttributes="Bold" />

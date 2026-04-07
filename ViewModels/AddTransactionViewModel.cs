@@ -1,13 +1,17 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using FinanceApp.Models;
+using FinanceApp.Services;
 
 namespace FinanceApp.ViewModels
 {
     public partial class AddTransactionViewModel : BaseViewModel
     {
+        private readonly DatabaseService _databaseService;
+
         [ObservableProperty]
-        private string _transactionTitle= string.Empty;
+        private string _transactionTitle = string.Empty;
 
         [ObservableProperty]
         private string _amount = string.Empty;
@@ -23,8 +27,9 @@ namespace FinanceApp.ViewModels
 
         public ObservableCollection<string> Categories { get; set; }
 
-        public AddTransactionViewModel()
+        public AddTransactionViewModel(DatabaseService databaseService)
         {
+            _databaseService = databaseService;
             Title = "Add Transaction";
             Categories = new ObservableCollection<string>
             {
@@ -35,8 +40,23 @@ namespace FinanceApp.ViewModels
         [RelayCommand]
         private async Task SaveTransaction()
         {
-            string type = IsExpense ? "Expense" : "Income";
-            await Shell.Current.DisplayAlert("Saved", $"Saved {type}: {TransactionTitle} for £{Amount}", "ok");
+            if (!decimal.TryParse(Amount, out decimal parsedAmount))
+            {
+                await Shell.Current.DisplayAlert("Error", "Please enter a valid amount.", "ok");
+                return;
+            }
+            var newTransaction = new Transaction
+            {
+                Title = TransactionTitle,
+                Amount = parsedAmount,
+                Category = SelectedCategory,
+                Date = SelectedDate,
+                IsExpense = IsExpense
+            };
+
+            await _databaseService.SaveTransactionAsync(newTransaction);
+
+            await Shell.Current.DisplayAlert("Success", "Transaction Saved.", "ok");
 
             await Shell.Current.GoToAsync("..");
 

@@ -1,5 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using FinanceApp.Services;
+using FinanceApp.ViewModels;
+using FinanceApp.Views;
 
 namespace FinanceApp;
 
@@ -17,6 +19,9 @@ public static class MauiProgram
 			});
 
 		builder.Services.AddSingleton<DatabaseService>();
+		builder.Services.AddTransient<AddTransactionViewModel>();
+		builder.Services.AddTransient<AddTransactionPage>();
+		
 
 #if DEBUG
 		builder.Logging.AddDebug();
