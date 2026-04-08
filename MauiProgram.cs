@@ -21,6 +21,8 @@ public static class MauiProgram
 		builder.Services.AddSingleton<DatabaseService>();
 		builder.Services.AddTransient<AddTransactionViewModel>();
 		builder.Services.AddTransient<AddTransactionPage>();
+		builder.Services.AddTransient<DashboardViewModel>();
+		builder.Services.AddTransient<DashboardPage>();
 		
 
 #if DEBUG

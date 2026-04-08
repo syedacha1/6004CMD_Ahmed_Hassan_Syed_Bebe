@@ -2,12 +2,16 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using FinanceApp.Views;
+using FinanceApp.Services;
+using FinanceApp.Models;
 
 
 namespace FinanceApp.ViewModels
 {
     public partial class DashboardViewModel : BaseViewModel
     {
+        private readonly DatabaseService _databaseService;
+
         [ObservableProperty]
         private decimal _totalBalance;
 
@@ -17,25 +21,37 @@ namespace FinanceApp.ViewModels
         [ObservableProperty]
         private decimal _totalExpense;
 
-        public ObservableCollection<string> RecentTransactions { get; set; }
+        public ObservableCollection<Transaction> RecentTransactions { get; set; }
 
-        public DashboardViewModel()
+        public DashboardViewModel(DatabaseService databaseService)
         {
+            _databaseService = databaseService;
             Title = "Dashboard";
-            RecentTransactions = new ObservableCollection<string>();
-            LoadMockData();
+            RecentTransactions = new ObservableCollection<Transaction>();
         }
 
-        private void LoadMockData()
+        [RelayCommand]
+        public async Task LoadData()
         {
-            TotalBalance = 1250.50m;
-            TotalIncome = 3000.00m;
-            TotalExpense = 1749.50m;
+                var transactions = await _databaseService.GetTransactionsAsync();
 
-            RecentTransactions.Add("Groceries - £25.00");
-            RecentTransactions.Add("Salary - £2000.00");
-            RecentTransactions.Add("Rent - £750.00");
-            RecentTransactions.Add("Internet - £30.00");
+                RecentTransactions.Clear();
+                decimal income = 0;
+                decimal expenses = 0;
+
+                foreach (var t in transactions)
+                {
+                    RecentTransactions.Add(t);
+
+                    if (t.IsExpense)
+                        expenses += t.Amount;
+                    else
+                        income += t.Amount;
+                }
+
+                TotalIncome = income;
+                TotalExpense = expenses;
+                TotalBalance = income - expenses;
         }
 
         [RelayCommand]
