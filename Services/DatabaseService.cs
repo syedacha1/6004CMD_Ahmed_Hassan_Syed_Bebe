@@ -30,5 +30,11 @@ namespace FinanceApp.Services
             await Init();
             return await _database!.InsertAsync(transaction);
         }
+
+        public async Task<int> DeleteTransactionAsync(Transaction transaction)
+        {
+            await Init();
+            return await _database!.DeleteAsync(transaction);
+        }
     }
 }

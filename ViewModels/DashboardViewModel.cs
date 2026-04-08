@@ -55,6 +55,20 @@ namespace FinanceApp.ViewModels
         }
 
         [RelayCommand]
+        private async Task DeleteTransaction(Transaction transaction)
+        {
+            if (transaction == null) return;
+            bool answer = await Shell.Current.DisplayAlert("Delete", $"Are you sure you want to delete '{transaction.Title}'?", "Yes", "No");
+
+            if(answer)
+            {
+                await _databaseService.DeleteTransactionAsync(transaction);
+
+                await LoadData();
+            }
+        }
+
+        [RelayCommand]
         private async Task GoToAddTransaction()
         {
             await Shell.Current.GoToAsync(nameof(Views.AddTransactionPage));
