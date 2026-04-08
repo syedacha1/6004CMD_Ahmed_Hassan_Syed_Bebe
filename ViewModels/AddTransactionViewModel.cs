@@ -40,11 +40,24 @@ namespace FinanceApp.ViewModels
         [RelayCommand]
         private async Task SaveTransaction()
         {
+            if (string.IsNullOrWhiteSpace(TransactionTitle))
+            {
+                await Shell.Current.DisplayAlert("Required", "Please enter a title for the transaction.", "ok");
+                return;
+            }
+
             if (!decimal.TryParse(Amount, out decimal parsedAmount))
             {
                 await Shell.Current.DisplayAlert("Error", "Please enter a valid amount.", "ok");
                 return;
             }
+
+            if (parsedAmount <= 0)
+            {
+                await Shell.Current.DisplayAlert("Invalid Amount", "The amount must be greater than zero.", "ok");
+                return;
+            }
+
             var newTransaction = new Transaction
             {
                 Title = TransactionTitle,

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:FinanceApp.ViewModels"
              xmlns:models="clr-namespace:FinanceApp.Models"
+             xmlns:micro="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
              x:Class="FinanceApp.Views.DashboardPage"
              x:DataType="vm:DashboardViewModel"
              x:Name="page"
@@ -16,7 +17,7 @@
     </ContentPage.ToolbarItems>
 
     <ScrollView>
-        <Grid RowDefinitions="Auto, Auto, *" Padding="20" RowSpacing="20">
+        <Grid RowDefinitions="Auto, Auto, Auto, *" Padding="20" RowSpacing="20">
 
             <Frame Grid.Row="0" BackgroundColor="DarkGreen" CornerRadius="15" Padding="20">
                 <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
@@ -42,7 +43,23 @@
                 </Frame>
             </Grid>
 
-            <VerticalStackLayout Grid.Row="2" Spacing="10">
+            <Frame Grid.Row="2"
+                   BorderColor="LightGray"
+                   CornerRadius="15"
+                   HeightRequest="250"
+                   Padding="10">
+                <VerticalStackLayout>
+                    <Label Text="Spending Breakdown"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            Margin="5,0,0,10" />
+                     <micro:ChartView Chart="{Binding CategoryChart}"
+                                      HeightRequest="180"
+                                      HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <VerticalStackLayout Grid.Row="3" Spacing="10">
                 <Label Text="Recent Transactions" FontAttributes="Bold" FontSize="18" />
 
                 <CollectionView ItemsSource="{Binding RecentTransactions}">

@@ -13,7 +13,7 @@
 
         <Label Text="Amount (£)" FontAttributes="Bold" />
         <Entry Placeholder="£0.00"
-               Keyboard="Numeric"
+               Keyboard="Decimal"
                Text="{Binding Amount}" />
 
         <Label Text="Category" FontAttributes="Bold"/>
