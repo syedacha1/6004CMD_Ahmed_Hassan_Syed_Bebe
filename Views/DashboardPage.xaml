@@ -4,6 +4,7 @@
              xmlns:vm="clr-namespace:FinanceApp.ViewModels"
              xmlns:models="clr-namespace:FinanceApp.Models"
              xmlns:micro="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="FinanceApp.Views.DashboardPage"
              x:DataType="vm:DashboardViewModel"
              x:Name="page"
@@ -61,6 +62,16 @@
 
             <VerticalStackLayout Grid.Row="3" Spacing="10">
                 <Label Text="Recent Transactions" FontAttributes="Bold" FontSize="18" />
+
+                <SearchBar Placeholder="Search transactions..."
+                           Text="{Binding SearchText, Mode=TwoWay}"
+                           Margin="0,0,0,5">
+                    <SearchBar.Behaviors>
+                        <toolkit:EventToCommandBehavior
+                            EventName="TextChanged"
+                            Command="{Binding ApplyFiltersCommand}" />
+                    </SearchBar.Behaviors>
+                </SearchBar>
 
                 <CollectionView ItemsSource="{Binding RecentTransactions}">
                     <CollectionView.ItemTemplate>

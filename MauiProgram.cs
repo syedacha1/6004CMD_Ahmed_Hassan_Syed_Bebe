@@ -3,6 +3,7 @@ using FinanceApp.Services;
 using FinanceApp.ViewModels;
 using FinanceApp.Views;
 using SkiaSharp.Views.Maui.Controls.Hosting;
+using CommunityToolkit.Maui;
 
 namespace FinanceApp;
 
@@ -13,6 +14,7 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
+			.UseMauiCommunityToolkit()
 			.UseSkiaSharp()
 			.ConfigureFonts(fonts =>
 			{

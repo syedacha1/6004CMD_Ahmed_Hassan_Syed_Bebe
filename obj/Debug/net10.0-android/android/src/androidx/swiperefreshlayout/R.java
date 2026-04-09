@@ -122,18 +122,18 @@ public final class R {
 		public static final int notification_main_column_container = 0x7f08015b;
 		public static final int right_icon = 0x7f080189;
 		public static final int right_side = 0x7f08018a;
-		public static final int tag_accessibility_actions = 0x7f0801cf;
-		public static final int tag_accessibility_clickable_spans = 0x7f0801d0;
-		public static final int tag_accessibility_heading = 0x7f0801d1;
-		public static final int tag_accessibility_pane_title = 0x7f0801d2;
-		public static final int tag_screen_reader_focusable = 0x7f0801d7;
-		public static final int tag_transition_group = 0x7f0801da;
-		public static final int tag_unhandled_key_event_manager = 0x7f0801db;
-		public static final int tag_unhandled_key_listeners = 0x7f0801dc;
-		public static final int text = 0x7f0801de;
-		public static final int text2 = 0x7f0801df;
-		public static final int time = 0x7f0801ee;
-		public static final int title = 0x7f0801ef;
+		public static final int tag_accessibility_actions = 0x7f0801d0;
+		public static final int tag_accessibility_clickable_spans = 0x7f0801d1;
+		public static final int tag_accessibility_heading = 0x7f0801d2;
+		public static final int tag_accessibility_pane_title = 0x7f0801d3;
+		public static final int tag_screen_reader_focusable = 0x7f0801d8;
+		public static final int tag_transition_group = 0x7f0801db;
+		public static final int tag_unhandled_key_event_manager = 0x7f0801dc;
+		public static final int tag_unhandled_key_listeners = 0x7f0801dd;
+		public static final int text = 0x7f0801df;
+		public static final int text2 = 0x7f0801e0;
+		public static final int time = 0x7f0801ef;
+		public static final int title = 0x7f0801f0;
 	}
 	public static final class integer {
 		public static final int status_bar_notification_info_maxnum = 0x7f090044;
@@ -151,13 +151,13 @@ public final class R {
 		public static final int status_bar_notification_info_overflow = 0x7f0f00ae;
 	}
 	public static final class style {
-		public static final int TextAppearance_Compat_Notification = 0x7f1001d1;
-		public static final int TextAppearance_Compat_Notification_Info = 0x7f1001d2;
-		public static final int TextAppearance_Compat_Notification_Line2 = 0x7f1001d3;
-		public static final int TextAppearance_Compat_Notification_Time = 0x7f1001d4;
-		public static final int TextAppearance_Compat_Notification_Title = 0x7f1001d5;
-		public static final int Widget_Compat_NotificationActionContainer = 0x7f10033d;
-		public static final int Widget_Compat_NotificationActionText = 0x7f10033e;
+		public static final int TextAppearance_Compat_Notification = 0x7f1001d4;
+		public static final int TextAppearance_Compat_Notification_Info = 0x7f1001d5;
+		public static final int TextAppearance_Compat_Notification_Line2 = 0x7f1001d6;
+		public static final int TextAppearance_Compat_Notification_Time = 0x7f1001d7;
+		public static final int TextAppearance_Compat_Notification_Title = 0x7f1001d8;
+		public static final int Widget_Compat_NotificationActionContainer = 0x7f100340;
+		public static final int Widget_Compat_NotificationActionText = 0x7f100341;
 	}
 	public static final class styleable {
 		public static final int[] ColorStateListItem = new int[] { 0x010101a5, 0x0101031f, 0x01010647, 0x7f030031, 0x7f030289 };

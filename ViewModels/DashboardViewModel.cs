@@ -6,6 +6,7 @@ using FinanceApp.Services;
 using FinanceApp.Models;
 using Microcharts;
 using SkiaSharp;
+using System.Diagnostics;
 
 
 namespace FinanceApp.ViewModels
@@ -26,6 +27,16 @@ namespace FinanceApp.ViewModels
         [ObservableProperty]
         private Chart _categoryChart;
 
+        [ObservableProperty]
+        private string _searchText = string.Empty;
+
+        partial void OnSearchTextChanged(string value)
+        {
+            ApplyFilters();
+        }
+
+        private List<Transaction> _allTransactions = new();
+
         public ObservableCollection<Transaction> RecentTransactions { get; set; }
 
         public DashboardViewModel(DatabaseService databaseService)
@@ -40,30 +51,45 @@ namespace FinanceApp.ViewModels
         {
             var transactions = await _databaseService.GetTransactionsAsync();
 
-            RecentTransactions.Clear();
-            decimal income = 0;
-            decimal expenses = 0;
+            _allTransactions = transactions;
 
-            foreach (var t in transactions)
+            ApplyFilters();
+        }
+
+        [RelayCommand]
+        public void ApplyFilters()
+        {
+            Debug.WriteLine($"Filtering with text: {SearchText}");
+
+            var filtered = _allTransactions.AsEnumerable();
+
+            if (!string.IsNullOrWhiteSpace(SearchText))
+            {
+                filtered = filtered.Where(t => t.Title.ToLower().Contains(SearchText.ToLower()));
+            }
+
+            var filteredList = filtered.ToList();
+
+            RecentTransactions.Clear();
+            foreach (var t in filteredList)
             {
                 RecentTransactions.Add(t);
-
-                if (t.IsExpense)
-                    expenses += t.Amount;
-                else
-                    income += t.Amount;
             }
+            
+            decimal income = _allTransactions.Where(t => !t.IsExpense).Sum(t => t.Amount);
+            decimal expenses = _allTransactions.Where(t => t.IsExpense).Sum(t => t.Amount);
 
             TotalIncome = income;
             TotalExpense = expenses;
             TotalBalance = income - expenses;
 
+            UpdateChart(filteredList.Where(t => t.IsExpense).ToList());   
+        }
+
+        private async void UpdateChart(List<Transaction> expenseTransactions)
+        {
             CategoryChart = null;
             await Task.Delay(50);
-        
-            var expenseTransactions = transactions.Where(t => t.IsExpense).ToList();
-
-            DonutChart tempChart = null;
 
             if (expenseTransactions.Any())
             {
@@ -71,31 +97,27 @@ namespace FinanceApp.ViewModels
                     .GroupBy(t => t.Category.Trim().ToLower())
                     .Select(group =>
                     {
-                        var originalName= group.First().Category.Trim();
-
+                        var originalName = group.First().Category.Trim();
                         return new ChartEntry((float)group.Sum(t => t.Amount))
                         {
-                            Label = group.First().Category.Trim(),
+                            Label = originalName,
                             ValueLabel = group.Sum(t => t.Amount).ToString("£0.00"),
                             Color = GetColorForCategory(originalName)
                         };
                     })
                     .ToList();
-
-                tempChart = new DonutChart
+                CategoryChart = new DonutChart
                 {
                     Entries = chartEntries,
                     LabelTextSize = 24,
                     BackgroundColor = SKColors.Transparent,
                     LabelMode = LabelMode.RightOnly,
-                    Margin=20,
-                    HoleRadius= 0.7f,
+                    Margin = 20,
+                    HoleRadius = 0.7f,
                 };
             }
-        
-            CategoryChart = tempChart;
         }
-
+        
         private SKColor GetColorForCategory(string category)
         {
             return category switch
