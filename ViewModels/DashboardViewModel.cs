@@ -130,5 +130,18 @@ namespace FinanceApp.ViewModels
             await Shell.Current.GoToAsync(nameof(Views.AddTransactionPage));
     
         }
+
+        [RelayCommand]
+        private async Task GoToEditTransaction(Transaction transaction)
+        {
+            if (transaction == null) return;
+
+            var navigationParameter = new Dictionary<string, object>
+            {
+                { "Transaction", transaction }
+            };
+
+            await Shell.Current.GoToAsync(nameof(Views.AddTransactionPage), navigationParameter);
+        }
     }
 }

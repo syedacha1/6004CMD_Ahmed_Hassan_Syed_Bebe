@@ -28,7 +28,16 @@ namespace FinanceApp.Services
         public async Task<int> SaveTransactionAsync(Transaction transaction)
         {
             await Init();
-            return await _database!.InsertAsync(transaction);
+
+            if(transaction.Id !=0)
+            {
+                return await _database!.UpdateAsync(transaction);
+            }
+            else
+            {
+                 return await _database!.InsertAsync(transaction);
+            }
+           
         }
 
         public async Task<int> DeleteTransactionAsync(Transaction transaction)

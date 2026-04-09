@@ -50,6 +50,7 @@
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
+            <inheritdoc/>
         </member>
         <member name="P:FinanceApp.ViewModels.DashboardViewModel.TotalBalance">
             <inheritdoc cref="F:FinanceApp.ViewModels.DashboardViewModel._totalBalance"/>
@@ -80,6 +81,12 @@
         </member>
         <member name="P:FinanceApp.ViewModels.DashboardViewModel.GoToAddTransactionCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FinanceApp.ViewModels.DashboardViewModel.GoToAddTransaction"/>.</summary>
+        </member>
+        <member name="F:FinanceApp.ViewModels.DashboardViewModel.goToEditTransactionCommand">
+            <summary>The backing field for <see cref="P:FinanceApp.ViewModels.DashboardViewModel.GoToEditTransactionCommand"/>.</summary>
+        </member>
+        <member name="P:FinanceApp.ViewModels.DashboardViewModel.GoToEditTransactionCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:FinanceApp.ViewModels.DashboardViewModel.GoToEditTransaction(FinanceApp.Models.Transaction)"/>.</summary>
         </member>
         <member name="T:FinanceApp.ViewModels.LoginViewModel">
             <inheritdoc/>

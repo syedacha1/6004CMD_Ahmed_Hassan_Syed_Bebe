@@ -6,9 +6,11 @@ using FinanceApp.Services;
 
 namespace FinanceApp.ViewModels
 {
+    [QueryProperty(nameof(IncomingTransaction), "Transaction")]
     public partial class AddTransactionViewModel : BaseViewModel
     {
         private readonly DatabaseService _databaseService;
+        private int _existingId = 0;
 
         [ObservableProperty]
         private string _transactionTitle = string.Empty;
@@ -24,6 +26,26 @@ namespace FinanceApp.ViewModels
 
         [ObservableProperty]
         private bool _isExpense = true;
+
+        private Transaction _incomingTransaction;
+        public Transaction IncomingTransaction
+        {
+            get => _incomingTransaction;
+            set
+            {
+                _incomingTransaction = value;
+                if (value != null)
+                {
+                    TransactionTitle = value.Title;
+                    Amount = value.Amount.ToString();
+                    SelectedCategory = value.Category;
+                    SelectedDate = value.Date;
+                    IsExpense = value.IsExpense;
+                    _existingId = value.Id;
+                    Title = "Edit Transaction";
+                }
+            }
+        }
 
         public ObservableCollection<string> Categories { get; set; }
 
@@ -58,8 +80,9 @@ namespace FinanceApp.ViewModels
                 return;
             }
 
-            var newTransaction = new Transaction
+            var transactiontoSave = new Transaction
             {
+                Id = _existingId,
                 Title = TransactionTitle,
                 Amount = parsedAmount,
                 Category = SelectedCategory,
@@ -67,7 +90,7 @@ namespace FinanceApp.ViewModels
                 IsExpense = IsExpense
             };
 
-            await _databaseService.SaveTransactionAsync(newTransaction);
+            await _databaseService.SaveTransactionAsync(transactiontoSave);
 
             await Shell.Current.DisplayAlert("Success", "Transaction Saved.", "ok");
 
