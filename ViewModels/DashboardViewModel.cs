@@ -30,6 +30,10 @@ namespace FinanceApp.ViewModels
         [ObservableProperty]
         private string _searchText = string.Empty;
 
+        [ObservableProperty]
+         private bool _isListEmpty;
+
+
         partial void OnSearchTextChanged(string value)
         {
             ApplyFilters();
@@ -75,7 +79,9 @@ namespace FinanceApp.ViewModels
             {
                 RecentTransactions.Add(t);
             }
-            
+
+            IsListEmpty = !RecentTransactions.Any();
+                        
             decimal income = _allTransactions.Where(t => !t.IsExpense).Sum(t => t.Amount);
             decimal expenses = _allTransactions.Where(t => t.IsExpense).Sum(t => t.Amount);
 
