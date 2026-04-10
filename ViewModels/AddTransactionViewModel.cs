@@ -13,9 +13,11 @@ namespace FinanceApp.ViewModels
         private int _existingId = 0;
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(SaveTransactionCommand))]
         private string _transactionTitle = string.Empty;
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(SaveTransactionCommand))]
         private string _amount = string.Empty;
 
         [ObservableProperty]
@@ -59,26 +61,17 @@ namespace FinanceApp.ViewModels
             };
         }
 
-        [RelayCommand]
+        private bool CanSave()
+        {
+            return !string.IsNullOrWhiteSpace(TransactionTitle) &&
+                    decimal.TryParse(Amount, out decimal val) &&
+                    val > 0;
+        }
+
+        [RelayCommand(CanExecute = nameof(CanSave))]
         private async Task SaveTransaction()
         {
-            if (string.IsNullOrWhiteSpace(TransactionTitle))
-            {
-                await Shell.Current.DisplayAlert("Required", "Please enter a title for the transaction.", "ok");
-                return;
-            }
-
-            if (!decimal.TryParse(Amount, out decimal parsedAmount))
-            {
-                await Shell.Current.DisplayAlert("Error", "Please enter a valid amount.", "ok");
-                return;
-            }
-
-            if (parsedAmount <= 0)
-            {
-                await Shell.Current.DisplayAlert("Invalid Amount", "The amount must be greater than zero.", "ok");
-                return;
-            }
+            decimal.TryParse(Amount, out decimal parsedAmount);
 
             var transactiontoSave = new Transaction
             {
@@ -91,8 +84,6 @@ namespace FinanceApp.ViewModels
             };
 
             await _databaseService.SaveTransactionAsync(transactiontoSave);
-
-            await Shell.Current.DisplayAlert("Success", "Transaction Saved.", "ok");
 
             await Shell.Current.GoToAsync("..");
 

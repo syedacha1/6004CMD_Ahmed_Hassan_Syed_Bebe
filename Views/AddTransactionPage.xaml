@@ -2,41 +2,58 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:FinanceApp.ViewModels"
+             x:DataType="vm:AddTransactionViewModel"
              x:Class="FinanceApp.Views.AddTransactionPage"
              Title="{Binding Title}">
+   <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15" >
+                <Label Text="Title" FontAttributes="Bold" />
+                <Entry Placeholder="e.g Grocery Shopping"
+                       Text="{Binding TransactionTitle, Mode=TwoWay, UpdateSourceEventName='TextChanged'}" />
 
+                <Label Text="Amount (£)" FontAttributes="Bold" />
+                <Entry Placeholder="£0.00"
+                       Keyboard="Decimal"
+                       Text="{Binding Amount, Mode=TwoWay, UpdateSourceEventName='TextChanged'}" />
 
-    <VerticalStackLayout Padding="20" Spacing="15" >
-        <Label Text="Title" FontAttributes="Bold" />
-        <Entry Placeholder="e.g Grocery Shopping"
-               Text="{Binding TransactionTitle}" />
+                <Label Text="Category" FontAttributes="Bold"/>
+                <Picker ItemsSource="{Binding Categories}"
+                        SelectedItem="{Binding SelectedCategory}" />
 
-        <Label Text="Amount (£)" FontAttributes="Bold" />
-        <Entry Placeholder="£0.00"
-               Keyboard="Decimal"
-               Text="{Binding Amount}" />
+                <Label Text="Date" FontAttributes="Bold" />
+                <DatePicker Date="{Binding SelectedDate}" />
 
-        <Label Text="Category" FontAttributes="Bold"/>
-        <Picker ItemsSource="{Binding Categories}"
-                SelectedItem="{Binding SelectedCategory}" />
+                <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Label Text="Is this an expense?" VerticalOptions="Center" />
+                        <Switch IsToggled="{Binding IsExpense}" />
+                </HorizontalStackLayout>
 
-        <Label Text="Date" FontAttributes="Bold" />
-        <DatePicker Date="{Binding SelectedDate}" />
+                <Button Text="Save Transaction"
+                        Command="{Binding SaveTransactionCommand}"
+                        BackgroundColor="DarkGreen"
+                        TextColor="White"
+                        Margin="0,20,0,0">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Disabled">
+                                                <VisualState.Setters>
+                                                        <Setter Property="BackgroundColor" Value="LightGray" />
+                                                        <Setter Property="TextColor" Value="Gray" />
+                                                        <Setter Property="Opacity"  Value="0.6" />
+                                                </VisualState.Setters>
+                                        </VisualState>
+                                </VisualStateGroup>
+                        </VisualStateGroupList>
+                    </VisualStateManager.VisualStateGroups>
+                </Button>
 
-        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
-            <Label Text="Is this an expense?" VerticalOptions="Center" />
-            <Switch IsToggled="{Binding IsExpense}" />
-        </HorizontalStackLayout>
-
-        <Button Text="Save Transaction"
-                Command="{Binding SaveTransactionCommand}"
-                BackgroundColor="DarkGreen"
-                TextColor="White"
-                Margin="0,20,0,0" />
-
-        <Button Text="Cancel"
-                Command="{Binding CancelCommand}"
-                BackgroundColor="Transparent"
-                TextColor="Gray" />
-    </VerticalStackLayout>
+                <Button Text="Cancel"
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="Gray" />
+        </VerticalStackLayout>
+   </ScrollView>
 </ContentPage>
+
