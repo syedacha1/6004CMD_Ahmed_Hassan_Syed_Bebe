@@ -11,6 +11,16 @@ using System.Diagnostics;
 
 namespace FinanceApp.ViewModels
 {
+    public class TransactionGroup : List<Transaction>
+    {
+        public string DateTitle { get; set; }
+
+        public TransactionGroup(string dateTitle, List<Transaction> transactions) : base(transactions)
+        {
+            DateTitle = dateTitle;
+        }
+    }
+
     public partial class DashboardViewModel : BaseViewModel
     {
         private readonly DatabaseService _databaseService;
@@ -41,13 +51,13 @@ namespace FinanceApp.ViewModels
 
         private List<Transaction> _allTransactions = new();
 
-        public ObservableCollection<Transaction> RecentTransactions { get; set; }
+        public ObservableCollection<TransactionGroup> RecentTransactions { get; set; }
 
         public DashboardViewModel(DatabaseService databaseService)
         {
             _databaseService = databaseService;
             Title = "Dashboard";
-            RecentTransactions = new ObservableCollection<Transaction>();
+            RecentTransactions = new ObservableCollection<TransactionGroup>();
         }
 
         [RelayCommand]
@@ -55,7 +65,7 @@ namespace FinanceApp.ViewModels
         {
             var transactions = await _databaseService.GetTransactionsAsync();
 
-            _allTransactions = transactions;
+            _allTransactions = transactions.OrderByDescending(t => t.Date).ToList();
 
             ApplyFilters();
         }
@@ -74,10 +84,15 @@ namespace FinanceApp.ViewModels
 
             var filteredList = filtered.ToList();
 
+            var groups = filteredList
+                .GroupBy(t => t.Date.ToString("dd MMMM yyyy"))
+                .Select(g => new TransactionGroup(g.Key, g.ToList()))
+                .ToList();
+
             RecentTransactions.Clear();
-            foreach (var t in filteredList)
+            foreach (var group in groups)
             {
-                RecentTransactions.Add(t);
+                RecentTransactions.Add(group);
             }
 
             IsListEmpty = !RecentTransactions.Any();
