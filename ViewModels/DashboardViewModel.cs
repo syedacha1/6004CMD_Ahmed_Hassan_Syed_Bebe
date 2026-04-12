@@ -26,6 +26,12 @@ namespace FinanceApp.ViewModels
         private readonly DatabaseService _databaseService;
 
         [ObservableProperty]
+        private UserStats _summaryStats = new();
+
+        [ObservableProperty]
+        private ObservableCollection<BudgetGoal> _monthlyBudgets = new();
+
+        [ObservableProperty]
         private decimal _totalBalance;
 
         [ObservableProperty]
@@ -42,16 +48,15 @@ namespace FinanceApp.ViewModels
 
         [ObservableProperty]
          private bool _isListEmpty;
+        
 
-
-        partial void OnSearchTextChanged(string value)
-        {
-            ApplyFilters();
-        }
-
+        
         private List<Transaction> _allTransactions = new();
-
         public ObservableCollection<TransactionGroup> RecentTransactions { get; set; }
+
+
+        partial void OnSearchTextChanged(string value) => ApplyFilters();
+
 
         public DashboardViewModel(DatabaseService databaseService)
         {
@@ -73,38 +78,55 @@ namespace FinanceApp.ViewModels
         [RelayCommand]
         public void ApplyFilters()
         {
-            Debug.WriteLine($"Filtering with text: {SearchText}");
-
             var filtered = _allTransactions.AsEnumerable();
-
             if (!string.IsNullOrWhiteSpace(SearchText))
             {
                 filtered = filtered.Where(t => t.Title.ToLower().Contains(SearchText.ToLower()));
             }
 
             var filteredList = filtered.ToList();
-
             var groups = filteredList
                 .GroupBy(t => t.Date.ToString("dd MMMM yyyy"))
                 .Select(g => new TransactionGroup(g.Key, g.ToList()))
                 .ToList();
 
             RecentTransactions.Clear();
-            foreach (var group in groups)
-            {
-                RecentTransactions.Add(group);
-            }
-
+            foreach (var group in groups) RecentTransactions.Add(group);
+            
             IsListEmpty = !RecentTransactions.Any();
                         
             decimal income = _allTransactions.Where(t => !t.IsExpense).Sum(t => t.Amount);
             decimal expenses = _allTransactions.Where(t => t.IsExpense).Sum(t => t.Amount);
 
+            SummaryStats = new UserStats
+            {
+                TotalIncome = income,
+                TotalExpenses = expenses
+            };
+
             TotalIncome = income;
             TotalExpense = expenses;
-            TotalBalance = income - expenses;
+            TotalBalance = SummaryStats.Balance;
+
+            UpdateBudgetGoals();
 
             UpdateChart(filteredList.Where(t => t.IsExpense).ToList());   
+        }
+
+        private void UpdateBudgetGoals()
+        {
+            MonthlyBudgets.Clear();
+
+            var foodSpend = _allTransactions
+                .Where(t => t.Category == "Food" && t.IsExpense)
+                .Sum(t => t.Amount);
+
+            MonthlyBudgets.Add(new BudgetGoal
+            {
+                CategoryName = "Food",
+                TargetAmount = 200,
+                CurrentSpending = foodSpend
+            });
         }
 
         private async void UpdateChart(List<Transaction> expenseTransactions)
@@ -168,17 +190,14 @@ namespace FinanceApp.ViewModels
         }
 
         [RelayCommand]
-        private async Task GoToAddTransaction()
-        {
-            await Shell.Current.GoToAsync(nameof(Views.AddTransactionPage));
+        private async Task GoToAddTransaction() => await Shell.Current.GoToAsync(nameof(Views.AddTransactionPage));
     
-        }
+        
 
         [RelayCommand]
         private async Task GoToEditTransaction(Transaction transaction)
         {
             if (transaction == null) return;
-
             var navigationParameter = new Dictionary<string, object>
             {
                 { "Transaction", transaction }

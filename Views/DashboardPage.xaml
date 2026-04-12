@@ -18,12 +18,12 @@
     </ContentPage.ToolbarItems>
 
     <ScrollView>
-        <Grid RowDefinitions="Auto, Auto, Auto, *" Padding="20" RowSpacing="20">
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, *" Padding="20" RowSpacing="20">
 
             <Frame Grid.Row="0" BackgroundColor="DarkGreen" CornerRadius="15" Padding="20">
                 <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
                     <Label Text="Total Balance" HorizontalOptions="Center" TextColor="White" FontSize="14"/>
-                    <Label Text="{Binding TotalBalance, StringFormat='£{0:F2}'}" TextColor="White" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Text="{Binding SummaryStats.Balance, StringFormat='£{0:F2}'}" TextColor="White" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center" />
                 </VerticalStackLayout>
             </Frame>
 
@@ -31,18 +31,18 @@
                 <Frame Grid.Column="0" BorderColor="LightGray" Padding="10">
                     <VerticalStackLayout>
                         <Label Text="Income" HorizontalOptions="Center" FontSize="12"/>
-                        <Label Text="{Binding TotalIncome, StringFormat='£{0:F2}'}" TextColor="Green" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="{Binding SummaryStats.TotalIncome, StringFormat='£{0:F2}'}" TextColor="Green" FontAttributes="Bold" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Frame>
 
                 <Frame Grid.Column="1" BorderColor="LightGray" Padding="10">
                     <VerticalStackLayout>
                         <Label Text="Expenses" HorizontalOptions="Center" FontSize="12"/>
-                        <Label Text="{Binding TotalExpense, StringFormat='£{0:F2}'}" TextColor="Red" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="{Binding SummaryStats.TotalExpenses, StringFormat='£{0:F2}'}" TextColor="Red" FontAttributes="Bold" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Frame>
             </Grid>
-
+            
             <Frame Grid.Row="2"
                    BorderColor="LightGray"
                    CornerRadius="15"
@@ -60,6 +60,29 @@
             </Frame>
 
             <VerticalStackLayout Grid.Row="3" Spacing="10">
+                <Label Text="Budget Goals" FontAttributes="Bold" FontSize="18" />
+                <CollectionView ItemsSource="{Binding MonthlyBudgets}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:BudgetGoal">
+                            <Frame Margin="0.5" Padding="15" BorderColor="LightGray" CornerRadius="10" >
+                                <VerticalStackLayout Spacing="5">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <Label Text="{Binding CategoryName}" FontAttributes="Bold" />
+                                        <Label Grid.Column="1" Text="{Binding CurrentSpending, StringFormat='Spent £{0:F2}'}" FontSize="12" />
+                                    </Grid>
+                                    <ProgressBar Progress="{Binding Progress}"
+                                                 ProgressColor="{AppThemeBinding Light=DarkGreen, Dark=LimeGreen}" />
+                                    <Label Text="{Binding TargetAmount, StringFormat='Goal: £{0:F2}'}"
+                                           FontSize="11" TextColor="Gray" HorizontalOptions="End" /> 
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+            
+
+            <VerticalStackLayout Grid.Row="4" Spacing="10">
                 <Label Text="Recent Transactions" FontAttributes="Bold" FontSize="18" />
 
                 <SearchBar Placeholder="Search transactions..."
