@@ -24,6 +24,14 @@
         <member name="P:FinanceApp.ViewModels.AddTransactionViewModel.IsExpense">
             <inheritdoc cref="F:FinanceApp.ViewModels.AddTransactionViewModel._isExpense"/>
         </member>
+        <member name="P:FinanceApp.ViewModels.AddTransactionViewModel.ConvertedAmountLabel">
+            <inheritdoc cref="F:FinanceApp.ViewModels.AddTransactionViewModel._convertedAmountLabel"/>
+        </member>
+        <member name="M:FinanceApp.ViewModels.AddTransactionViewModel.OnAmountChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:FinanceApp.ViewModels.AddTransactionViewModel.Amount"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:FinanceApp.ViewModels.AddTransactionViewModel.Amount"/> is changed.</remarks>
+        </member>
         <member name="F:FinanceApp.ViewModels.AddTransactionViewModel.saveTransactionCommand">
             <summary>The backing field for <see cref="P:FinanceApp.ViewModels.AddTransactionViewModel.SaveTransactionCommand"/>.</summary>
         </member>
@@ -304,6 +312,9 @@
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsExpense">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsExpense" generated properties.</summary>
         </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConvertedAmountLabel">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConvertedAmountLabel" generated properties.</summary>
+        </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Title">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Title" generated properties.</summary>
         </member>
@@ -366,6 +377,9 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsExpense">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsExpense" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConvertedAmountLabel">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConvertedAmountLabel" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Title">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Title" generated properties.</summary>

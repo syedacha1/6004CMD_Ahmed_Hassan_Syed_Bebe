@@ -16,6 +16,12 @@
                        Keyboard="Decimal"
                        Text="{Binding Amount, Mode=TwoWay, UpdateSourceEventName='TextChanged'}" />
 
+                <Label Text="{Binding ConvertedAmountLabel}"
+                       TextColor="Gray"
+                       FontSize="Small"
+                       HorizontalOptions="End"
+                       Margin="0,-10,10,0"/>
+
                 <Label Text="Category" FontAttributes="Bold"/>
                 <Picker ItemsSource="{Binding Categories}"
                         SelectedItem="{Binding SelectedCategory}" />

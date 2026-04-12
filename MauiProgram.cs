@@ -23,6 +23,7 @@ public static class MauiProgram
 			});
 
 		builder.Services.AddSingleton<DatabaseService>();
+		builder.Services.AddSingleton<CurrencyService>();
 		builder.Services.AddTransient<AddTransactionViewModel>();
 		builder.Services.AddTransient<AddTransactionPage>();
 		builder.Services.AddTransient<DashboardViewModel>();
