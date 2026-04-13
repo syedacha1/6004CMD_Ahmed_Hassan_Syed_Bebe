@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="FinanceApp" mvid="a396231ceba94898b881b4b0df7e0a0c">
+<api type="debug" assembly-name="FinanceApp" mvid="fd0496f3840b4a8e9018ce04418a3e88">
   <java-to-managed>
     <entry java-name="crc649c725fb278bfdf06/MainActivity" managed-name="FinanceApp.MainActivity, FinanceApp" managed-type-token-id="33554453" />
     <entry java-name="crc649c725fb278bfdf06/MainApplication" managed-name="FinanceApp.MainApplication, FinanceApp" managed-type-token-id="33554454" />
